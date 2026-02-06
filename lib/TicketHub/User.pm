@@ -54,3 +54,5 @@ sub is_admin {$_[0]->role eq 'admin'}
 sub can_manage_events {$_[0]->is_manager || $_[0]->is_admin}
 sub can_manage_orders {$_[0]->is_manager || $_[0]->is_admin}
 sub can_manage_users {$_[0]->is_admin}
+
+1;
