@@ -46,11 +46,11 @@ has 'last_login' => (
 );
 
 # Методы проверки роли
-sub is_buyer => {$_[0]->role eq 'buyer'}
-sub is_manager => {$_[0]->role eq 'manager'}
-sub is_admin => {$_[0]->role eq 'admin'}
+sub is_buyer {$_[0]->role eq 'buyer'}
+sub is_manager {$_[0]->role eq 'manager'}
+sub is_admin {$_[0]->role eq 'admin'}
 
 # Методы авторизации
-sub can_manage_events => {$_[0]->is_manager || $_[0]->is_admin}
-sub can_manage_orders => {$_[0]->is_manager || $_[0]->is_admin}
-sub can_manage_users => {$_[0]->is_admin}
+sub can_manage_events {$_[0]->is_manager || $_[0]->is_admin}
+sub can_manage_orders {$_[0]->is_manager || $_[0]->is_admin}
+sub can_manage_users {$_[0]->is_admin}
