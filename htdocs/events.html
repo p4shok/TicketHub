@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>События - TicketHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a name="top"></a>
+    <h1>🎭 Все события</h1>
+    
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="#filters">Фильтры</a>
+        <a href="cart.html">Корзина</a>
+        <a href="#top">↑</a>
+    </nav>
+    
+    <!-- Форма фильтрации -->
+    <a name="filters"></a>
+    <form action="cgi-bin/events.cgi" method="POST">
+        <input name="venue" placeholder="Место проведения">
+        <input name="category" placeholder="Категория">
+        <input type="date" name="date_from">
+        <input type="submit" value="Фильтровать">
+    </form>
+    
+    <!-- Таблица событий -->
+    <table>
+        <tr><th>ID</th><th>Название</th><th>Дата</th><th>Место</th><th>Цена</th><th>Действия</th></tr>
+        <tr><td>10</td><td>Лебединое озеро</td><td>01.03 19:00</td><td>Большой театр</td><td>2500₽</td>
+            <td>
+                <form action="cgi-bin/cart.cgi" style="display:inline;">
+                    <input type="hidden" name="event_id" value="10">
+                    <input type="submit" value="В корзину">
+                </form>
+                <input type="image" src="images/add-cart.png" alt="Добавить" onclick="addToCart(10)">
+            </td>
+        </tr>
+    </table>
+    
+    <button onclick="alert('Событие добавлено в корзину!')">JS: Быстрое добавление</button>
+    
+    <p><a href="#top">↑ Наверх</a> | <a href="index.html">🏠 Главная</a></p>
+    
+    <script>
+    function addToCart(id) {
+        alert('Добавлено событие #' + id);
+    }
+    </script>
+</body>
+</html>
