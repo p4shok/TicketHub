@@ -9,6 +9,7 @@ use TicketHub::User;
 use TicketHub::Event;
 use TicketHub::Order;
 use TicketHub::OrderItem;
+use TicketHub::data::DB;
 
 print "=== TicketHub dev test ===\n\n";
 
@@ -113,3 +114,17 @@ print "after mark_paid, status = ", $order->status, "\n";
 print "is_draft? ", ($order->is_draft ? 'yes' : 'no'), "\n";
 
 print "\n=== Done ===\n";
+
+# в конце dev_test.pl добавь:
+my $db = TicketHub::data::DB->new;
+
+# сохраняем
+$db->save_user($user);
+$db->save_event($event);
+$db->save_order($order);
+
+print "=== Saved to DB files ===\n";
+
+# читаем обратно
+my $loaded_user = $db->get_user(1);
+print "Loaded user email: ", $loaded_user->email, "\n";
