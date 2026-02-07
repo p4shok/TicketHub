@@ -2,76 +2,99 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Корзина - TicketHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a name="top"></a>
+    <header class="header">
+        <a href="index.html" class="logo">TicketHub</a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="events.html">События</a>
+            <a href="#top">↑</a>
+        </nav>
+    </header>
 
-<h1>🧾 Корзина</h1>
+    <main style="padding: 4rem 5%; max-width: 1200px; margin: 0 auto;">
+        <a name="top"></a>
+        <h1>🧾 Ваша корзина</h1>
 
-<nav>
-    <a href="index.html">Главная</a>
-    <a href="events.html">События</a>
-    <a href="#cart">Корзина</a>
-    <a href="#bottom">Вниз</a>
-</nav>
+        <div class="modern-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Событие</th>
+                        <th>Дата</th>
+                        <th>Место</th>
+                        <th>Кол-во</th>
+                        <th>Цена</th>
+                        <th>Сумма</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Лебединое озеро</td>
+                        <td>01.03 19:00</td>
+                        <td>Большой театр</td>
+                        <td>
+                            <button onclick="changeQty(1, -1)">−</button>
+                            <span id="qty-1">2</span>
+                            <button onclick="changeQty(1, 1)">+</button>
+                        </td>
+                        <td>2500₽</td>
+                        <td><strong>5000₽</strong></td>
+                        <td><button class="btn btn-secondary" onclick="removeItem(1)">Удалить</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, transparent);">
+                <h2>Итого: <span id="total">5000₽</span></h2>
+            </div>
+        </div>
 
-<img src="images/logo.svg" alt="TicketHub" width="180">
-
-<a name="cart"></a>
-<h2>Текущие билеты в корзине</h2>
-
-<table>
-    <tr>
-        <th>ID события</th>
-        <th>Название</th>
-        <th>Дата</th>
-        <th>Место</th>
-        <th>Кол-во</th>
-        <th>Цена</th>
-        <th>Сумма</th>
-        <th>Действия</th>
-    </tr>
-    <tr>
-        <td>10</td>
-        <td>Лебединое озеро</td>
-        <td>01.03 19:00</td>
-        <td>Большой театр</td>
-        <td>2</td>
-        <td>2500₽</td>
-        <td>5000₽</td>
-        <td>
-            <form action="cgi-bin/cart.cgi" method="POST" style="display:inline;">
-                <input type="hidden" name="action" value="remove">
-                <input type="hidden" name="event_id" value="10">
-                <input type="submit" value="Удалить">
+        <div class="modern-table" style="max-width: 600px; margin: 3rem auto;">
+            <h2 style="text-align: center;">Оформление заказа</h2>
+            <form action="cgi-bin/order_submit.cgi" method="POST" style="padding: 2rem;">
+                <div class="form-group">
+                    <label>Полное имя</label>
+                    <input type="text" name="name" placeholder="Иванов Иван Иванович" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="ivan@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" name="phone" placeholder="+7 (999) 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea name="comment" rows="4" placeholder="Дополнительная информация..."></textarea>
+                </div>
+                <button class="btn" type="submit" style="width: 100%; font-size: 1.2rem;">✅ Оформить заказ</button>
             </form>
-            <button onclick="alert('Количество изменено')">JS: +1</button>
-        </td>
-    </tr>
-</table>
-
-<h3>Оформление заказа</h3>
-<form action="cgi-bin/order_submit.cgi" method="POST">
-    <label>Имя:</label><br>
-    <input type="text" name="name" required><br><br>
-
-    <label>Email:</label><br>
-    <input type="email" name="email" required><br><br>
-
-    <label>Комментарий:</label><br>
-    <textarea name="comment" rows="3" cols="40"></textarea><br><br>
-
-    <input type="submit" value="Оформить заказ">
-    <input type="image" src="images/add-cart.png" alt="Оформить">
-</form>
-
-<p>
-    <a href="#top">↑ Вверх</a> |
-    <a href="index.html">🏠 Главная</a> |
-    <a name="bottom"></a>
-</p>
-
+        </div>
+    </main>
+    
+    <script>
+        function changeQty(id, delta) {
+            let qty = parseInt(document.getElementById('qty-' + id).textContent);
+            qty = Math.max(1, qty + delta);
+            document.getElementById('qty-' + id).textContent = qty;
+            updateTotal();
+        }
+        
+        function removeItem(id) {
+            if (confirm('Удалить из корзины?')) {
+                alert('Удалено!');
+            }
+        }
+        
+        function updateTotal() {
+            // Здесь будет расчёт
+        }
+    </script>
 </body>
 </html>

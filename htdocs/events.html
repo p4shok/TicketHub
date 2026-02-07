@@ -1,51 +1,91 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>События - TicketHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <a name="top"></a>
-    <h1>🎭 Все события</h1>
-    
-    <nav>
-        <a href="index.html">Главная</a>
-        <a href="#filters">Фильтры</a>
-        <a href="cart.html">Корзина</a>
-        <a href="#top">↑</a>
-    </nav>
-    
-    <!-- Форма фильтрации -->
-    <a name="filters"></a>
-    <form action="cgi-bin/events.cgi" method="POST">
-        <input name="venue" placeholder="Место проведения">
-        <input name="category" placeholder="Категория">
-        <input type="date" name="date_from">
-        <input type="submit" value="Фильтровать">
-    </form>
-    
-    <!-- Таблица событий -->
-    <table>
-        <tr><th>ID</th><th>Название</th><th>Дата</th><th>Место</th><th>Цена</th><th>Действия</th></tr>
-        <tr><td>10</td><td>Лебединое озеро</td><td>01.03 19:00</td><td>Большой театр</td><td>2500₽</td>
-            <td>
-                <form action="cgi-bin/cart.cgi" style="display:inline;">
+    <header class="header">
+        <a href="index.html" class="logo">TicketHub</a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="cart.html">Корзина</a>
+            <a href="orders.html">Заказы</a>
+            <a href="#top">↑</a>
+        </nav>
+    </header>
+
+    <main style="padding: 4rem 5%; max-width: 1400px; margin: 0 auto;">
+        <a name="top"></a>
+        <h1>🎭 Все предстоящие события</h1>
+
+        <!-- Фильтры -->
+        <div class="modern-table" style="margin-bottom: 3rem;">
+            <form action="cgi-bin/events.cgi" method="POST" style="padding: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 800px; margin: 0 auto;">
+                    <div class="form-group">
+                        <label>Место проведения</label>
+                        <input type="text" name="venue" placeholder="Большой театр...">
+                    </div>
+                    <div class="form-group">
+                        <label>Категория</label>
+                        <select name="category">
+                            <option>Все</option>
+                            <option>Балет</option>
+                            <option>Концерт</option>
+                            <option>Театр</option>
+                            <option>Детское</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата с</label>
+                        <input type="date" name="date_from">
+                    </div>
+                    <button class="btn" type="submit" style="grid-column: 1/-1; margin-top: 1rem;">🔍 Применить фильтры</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- События -->
+        <section class="card-grid">
+            <div class="event-card">
+                <div class="event-header">
+                    <div>
+                        <h2 class="event-title">Лебединое озеро</h2>
+                        <div class="event-meta">01.03.2026 • 19:00 • Большой театр</div>
+                    </div>
+                    <div class="event-price">от 2500₽</div>
+                </div>
+                <p>Классический балет в постановке легендарной труппы Большого театра.</p>
+                <form action="cgi-bin/cart.cgi" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
                     <input type="hidden" name="event_id" value="10">
-                    <input type="submit" value="В корзину">
+                    <button class="btn" type="submit">🛒 В корзину</button>
+                    <button class="btn btn-secondary" onclick="alert('Событие добавлено!')">Быстро</button>
                 </form>
-                <input type="image" src="images/add-cart.png" alt="Добавить" onclick="addToCart(10)">
-            </td>
-        </tr>
-    </table>
-    
-    <button onclick="alert('Событие добавлено в корзину!')">JS: Быстрое добавление</button>
-    
-    <p><a href="#top">↑ Наверх</a> | <a href="index.html">🏠 Главная</a></p>
-    
-    <script>
-    function addToCart(id) {
-        alert('Добавлено событие #' + id);
-    }
-    </script>
+            </div>
+
+            <div class="event-card">
+                <div class="event-header">
+                    <div>
+                        <h2 class="event-title">Джазовый вечер</h2>
+                        <div class="event-meta">05.03.2026 • 20:00 • Джаз-клуб 27</div>
+                    </div>
+                    <div class="event-price">от 1500₽</div>
+                </div>
+                <p>Живая джазовая музыка от лучших исполнителей современной сцены.</p>
+                <form action="cgi-bin/cart.cgi" style="margin-top: 1.5rem;">
+                    <input type="hidden" name="event_id" value="11">
+                    <button class="btn" type="submit">🛒 Добавить</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div style="text-align: center; padding: 4rem 5%;">
+        <a href="#top" class="btn btn-secondary">↑ Наверх</a>
+        <a href="index.html" class="btn">🏠 Главная</a>
+    </div>
 </body>
 </html>

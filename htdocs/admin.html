@@ -2,103 +2,97 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Админ-панель - TicketHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a name="top"></a>
+    <header class="header">
+        <a href="index.html" class="logo">TicketHub Admin</a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="orders.html">Заказы</a>
+            <a href="#top">↑</a>
+        </nav>
+    </header>
 
-<h1>🛠 Администрирование TicketHub</h1>
+    <main style="padding: 4rem 5%; max-width: 1400px; margin: 0 auto;">
+        <a name="top"></a>
+        <h1>🛠 Панель управления</h1>
 
-<nav>
-    <a href="index.html">Главная</a>
-    <a href="#events">Мероприятия</a>
-    <a href="#stats">Статистика</a>
-    <a href="#bottom">Вниз</a>
-</nav>
+        <div class="card-grid">
+            <div class="event-card">
+                <a name="events"></a>
+                <h2>🎭 Мероприятия</h2>
+                <div class="modern-table" style="margin-top: 1.5rem;">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Категория</th>
+                            <th>Статус</th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>Лебединое озеро</td>
+                            <td>Балет</td>
+                            <td>Опубликовано</td>
+                            <td>
+                                <form action="cgi-bin/admin_events.cgi" style="display: inline;">
+                                    <input type="hidden" name="action" value="toggle">
+                                    <input type="hidden" name="event_id" value="10">
+                                    <button class="btn btn-secondary" type="submit">Переключить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
 
-<img src="images/logo.svg" alt="TicketHub" width="180">
+                <form action="cgi-bin/admin_events.cgi" method="POST" style="margin-top: 2rem;">
+                    <input type="hidden" name="action" value="create">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label>Название</label>
+                            <input type="text" name="title" placeholder="Новое событие">
+                        </div>
+                        <div class="form-group">
+                            <label>Цена</label>
+                            <input type="number" name="base_price" placeholder="0">
+                        </div>
+                    </div>
+                    <button class="btn" type="submit" style="width: 100%; margin-top: 1rem;">➕ Создать</button>
+                </form>
+            </div>
 
-<a name="events"></a>
-<h2>Управление мероприятиями</h2>
-
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Название</th>
-        <th>Категория</th>
-        <th>Место</th>
-        <th>Опубликовано</th>
-        <th>Действия</th>
-    </tr>
-    <tr>
-        <td>10</td>
-        <td>Лебединое озеро</td>
-        <td>Балет</td>
-        <td>Большой театр</td>
-        <td>Да</td>
-        <td>
-            <form action="cgi-bin/admin_events.cgi" method="POST" style="display:inline;">
-                <input type="hidden" name="event_id" value="10">
-                <input type="hidden" name="action" value="unpublish">
-                <input type="submit" value="Скрыть">
-            </form>
-            <button onclick="alert('Редактирование события #10')">JS: Редактировать</button>
-        </td>
-    </tr>
-</table>
-
-<h3>Добавить новое мероприятие</h3>
-<form action="cgi-bin/admin_events.cgi" method="POST">
-    <input type="hidden" name="action" value="create">
-    <label>Название:</label><br>
-    <input type="text" name="title" required><br><br>
-
-    <label>Категория:</label><br>
-    <input type="text" name="category"><br><br>
-
-    <label>Место:</label><br>
-    <input type="text" name="venue" required><br><br>
-
-    <label>Дата и время начала:</label><br>
-    <input type="text" name="start_time" placeholder="2026-03-01 19:00:00"><br><br>
-
-    <label>Базовая цена:</label><br>
-    <input type="number" name="base_price" min="0"><br><br>
-
-    <input type="submit" value="Создать">
-    <input type="image" src="images/add-cart.png" alt="Создать">
-</form>
-
-<a name="stats"></a>
-<h2>Статистика продаваемости</h2>
-
-<table>
-    <tr>
-        <th>Мероприятие</th>
-        <th>Тематика</th>
-        <th>Продано билетов</th>
-        <th>Выручка</th>
-    </tr>
-    <tr>
-        <td>Лебединое озеро</td>
-        <td>Балет</td>
-        <td>120</td>
-        <td>300 000₽</td>
-    </tr>
-    <tr>
-        <td>Джазовый вечер</td>
-        <td>Концерт</td>
-        <td>80</td>
-        <td>120 000₽</td>
-    </tr>
-</table>
-
-<p>
-    <a href="#top">↑ Вверх</a> |
-    <a href="index.html">🏠 Главная</a> |
-    <a name="bottom"></a>
-</p>
-
+            <div class="event-card">
+                <a name="stats"></a>
+                <h2>📊 Статистика</h2>
+                <div class="modern-table">
+                    <table>
+                        <tr>
+                            <th>Мероприятие</th>
+                            <th>Категория</th>
+                            <th>Билетов продано</th>
+                            <th>Выручка</th>
+                        </tr>
+                        <tr>
+                            <td>Лебединое озеро</td>
+                            <td>Балет</td>
+                            <td>120</td>
+                            <td>300 000₽</td>
+                        </tr>
+                        <tr>
+                            <td>Джазовый вечер</td>
+                            <td>Концерт</td>
+                            <td>80</td>
+                            <td>120 000₽</td>
+                        </tr>
+                    </table>
+                </div>
+                <button class="btn" onclick="alert('Отчёт экспортирован!')" style="width: 100%; margin-top: 1rem;">📥 Экспорт CSV</button>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
