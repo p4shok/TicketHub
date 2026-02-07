@@ -12,22 +12,28 @@ has 'data_dir' => (
 
 sub get_user {
     my ($self, $user_id) = @_;
+    # Убеждаемся, что пакет загружен
+    eval { require TicketHub::User; };
     my %users;
     tie %users, 'DB_File', $self->data_dir . '/users.db', O_RDWR|O_CREAT, 0644 or
         die "Cannot open users.db: $!";
     my $raw = $users{$user_id} or return undef;
     untie %users;
-    return thaw($raw);
+    my $user = thaw($raw);
+    return $user if $user && ref($user) eq 'TicketHub::User';
+    return undef;
 }
 
 sub get_user_by_email {
     my ($self, $email) = @_;
+    # Убеждаемся, что пакет загружен
+    eval { require TicketHub::User; };
     my %users;
     tie %users, 'DB_File', $self->data_dir . '/users.db', O_RDWR|O_CREAT, 0644 or
         die "Cannot open users.db: $!";
     while (my ($id, $raw) = each %users) {
         my $user = thaw($raw);
-        if ($user && $user->email eq $email) {
+        if ($user && ref($user) eq 'TicketHub::User' && $user->can('email') && $user->email eq $email) {
             untie %users;
             return $user;
         }
@@ -86,22 +92,32 @@ sub save_user {
 
 sub get_event {
     my ($self, $event_id) = @_;
+    # Убеждаемся, что пакет загружен
+    eval { require TicketHub::Event; };
     my %events;
     tie %events, 'DB_File', $self->data_dir . '/events.db', O_RDWR|O_CREAT, 0644 or
         die "Cannot open events.db: $!";
     my $raw = $events{$event_id} or return undef;
     untie %events;
-    return thaw($raw);
+    my $event = thaw($raw);
+    return $event if $event && ref($event) eq 'TicketHub::Event';
+    return undef;
 }
 
 sub get_events {
     my ($self) = @_;
+    # Убеждаемся, что пакет загружен
+    eval { require TicketHub::Event; };
     my %events;
     tie %events, 'DB_File', $self->data_dir . '/events.db', O_RDWR|O_CREAT, 0644 or
         die "Cannot open events.db: $!";
     my @events;
     while (my ($id, $raw) = each %events) {
-        push @events, thaw($raw);
+        my $event = thaw($raw);
+        # Убеждаемся, что объект правильно загружен
+        if ($event && ref($event) eq 'TicketHub::Event') {
+            push @events, $event;
+        }
     }
     untie %events;
     return \@events;
@@ -118,22 +134,31 @@ sub save_event {
 
 sub get_order {
     my ($self, $order_id) = @_;
+    # Убеждаемся, что пакет загружен
+    eval { require TicketHub::Order; };
     my %orders;
     tie %orders, 'DB_File', $self->data_dir . '/orders.db', O_RDWR|O_CREAT, 0644 or
         die "Cannot open orders.db: $!";
     my $raw = $orders{$order_id} or return undef;
     untie %orders;
-    return thaw($raw);
+    my $order = thaw($raw);
+    return $order if $order && ref($order) eq 'TicketHub::Order';
+    return undef;
 }
 
 sub get_orders {
     my ($self) = @_;
+    # Убеждаемся, что пакеты загружены
+    eval { require TicketHub::Order; };
     my %orders;
     tie %orders, 'DB_File', $self->data_dir . '/orders.db', O_RDWR|O_CREAT, 0644 or
         die "Cannot open orders.db: $!";
     my @orders;
     while (my ($id, $raw) = each %orders) {
-        push @orders, thaw($raw);
+        my $order = thaw($raw);
+        if ($order && ref($order) eq 'TicketHub::Order') {
+            push @orders, $order;
+        }
     }
     untie %orders;
     return \@orders;
