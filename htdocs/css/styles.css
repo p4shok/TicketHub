@@ -1,0 +1,44 @@
+body {
+    font-family: Arial, sans-serif;
+    background: url('../images/bg-theater.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2 { color: #d4af37; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    margin: 20px 0; 
+    background: rgba(255,255,255,0.9);
+}
+
+th, td { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    text-align: left; 
+}
+
+th { background: #d4af37; color: white; }
+
+nav { 
+    background: rgba(0,0,0,0.7); 
+    padding: 10px; 
+    margin: 20px 0; 
+}
+
+nav a { color: white; margin-right: 20px; text-decoration: none; }
+
+form { margin: 20px 0; }
+input[type="submit"], button { 
+    background: #d4af37; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    cursor: pointer; 
+}
+
+img.button { border: none; cursor: pointer; }
