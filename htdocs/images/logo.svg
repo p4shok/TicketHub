@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="240" height="80" viewBox="0 0 240 80"
+     xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#f5e79e"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="240" height="80" rx="10" ry="10"
+        fill="rgba(0,0,0,0.8)"/>
+  <text x="20" y="50"
+        font-family="Arial, sans-serif"
+        font-size="32"
+        fill="url(#gold)">
+    TicketHub
+  </text>
+  <circle cx="200" cy="40" r="18" fill="none" stroke="#d4af37" stroke-width="3"/>
+  <path d="M192 36 L200 28 L208 36 L200 44 Z"
+        fill="#d4af37"/>
+</svg>
