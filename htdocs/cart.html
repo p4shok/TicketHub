@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина - TicketHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a name="top"></a>
+
+<h1>🧾 Корзина</h1>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="events.html">События</a>
+    <a href="#cart">Корзина</a>
+    <a href="#bottom">Вниз</a>
+</nav>
+
+<img src="images/logo.svg" alt="TicketHub" width="180">
+
+<a name="cart"></a>
+<h2>Текущие билеты в корзине</h2>
+
+<table>
+    <tr>
+        <th>ID события</th>
+        <th>Название</th>
+        <th>Дата</th>
+        <th>Место</th>
+        <th>Кол-во</th>
+        <th>Цена</th>
+        <th>Сумма</th>
+        <th>Действия</th>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Лебединое озеро</td>
+        <td>01.03 19:00</td>
+        <td>Большой театр</td>
+        <td>2</td>
+        <td>2500₽</td>
+        <td>5000₽</td>
+        <td>
+            <form action="cgi-bin/cart.cgi" method="POST" style="display:inline;">
+                <input type="hidden" name="action" value="remove">
+                <input type="hidden" name="event_id" value="10">
+                <input type="submit" value="Удалить">
+            </form>
+            <button onclick="alert('Количество изменено')">JS: +1</button>
+        </td>
+    </tr>
+</table>
+
+<h3>Оформление заказа</h3>
+<form action="cgi-bin/order_submit.cgi" method="POST">
+    <label>Имя:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Комментарий:</label><br>
+    <textarea name="comment" rows="3" cols="40"></textarea><br><br>
+
+    <input type="submit" value="Оформить заказ">
+    <input type="image" src="images/add-cart.png" alt="Оформить">
+</form>
+
+<p>
+    <a href="#top">↑ Вверх</a> |
+    <a href="index.html">🏠 Главная</a> |
+    <a name="bottom"></a>
+</p>
+
+</body>
+</html>
