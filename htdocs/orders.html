@@ -11,7 +11,8 @@
         <a href="index.html" class="logo">TicketHub</a>
         <nav>
             <a href="index.html">Главная</a>
-            <a href="events.html">События</a>
+            <a href="cgi-bin/events.cgi">События</a>
+            <a href="cgi-bin/orders.cgi">Заказы (CGI)</a>
             <a href="#top">↑</a>
         </nav>
     </header>
@@ -22,6 +23,9 @@
 
         <div class="modern-table">
             <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(30,41,59,0.1) 0%, transparent); border-radius: 20px 20px 0 0;">
+                <p style="text-align: center; margin-bottom: 1rem;">
+                    <a href="cgi-bin/orders.cgi" class="btn">Перейти к управлению заказами (CGI)</a>
+                </p>
                 <form action="cgi-bin/orders.cgi" method="GET" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
                     <div class="form-group" style="margin: 0;">
                         <label>Статус</label>

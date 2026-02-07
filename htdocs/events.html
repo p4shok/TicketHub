@@ -11,8 +11,8 @@
         <a href="index.html" class="logo">TicketHub</a>
         <nav>
             <a href="index.html">Главная</a>
-            <a href="cart.html">Корзина</a>
-            <a href="orders.html">Заказы</a>
+            <a href="cgi-bin/cart.cgi">Корзина</a>
+            <a href="cgi-bin/orders.cgi">Заказы</a>
             <a href="#top">↑</a>
         </nav>
     </header>
@@ -23,7 +23,7 @@
 
         <!-- Фильтры -->
         <div class="modern-table" style="margin-bottom: 3rem;">
-            <form action="cgi-bin/events.cgi" method="POST" style="padding: 2rem;">
+            <form action="cgi-bin/events.cgi" method="GET" style="padding: 2rem;">
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 800px; margin: 0 auto;">
                     <div class="form-group">
                         <label>Место проведения</label>
@@ -59,7 +59,8 @@
                     <div class="event-price">от 2500₽</div>
                 </div>
                 <p>Классический балет в постановке легендарной труппы Большого театра.</p>
-                <form action="cgi-bin/cart.cgi" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                <form action="cgi-bin/cart.cgi" method="POST" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <input type="hidden" name="action" value="add">
                     <input type="hidden" name="event_id" value="10">
                     <button class="btn" type="submit">🛒 В корзину</button>
                     <button class="btn btn-secondary" onclick="alert('Событие добавлено!')">Быстро</button>
@@ -75,7 +76,8 @@
                     <div class="event-price">от 1500₽</div>
                 </div>
                 <p>Живая джазовая музыка от лучших исполнителей современной сцены.</p>
-                <form action="cgi-bin/cart.cgi" style="margin-top: 1.5rem;">
+                <form action="cgi-bin/cart.cgi" method="POST" style="margin-top: 1.5rem;">
+                    <input type="hidden" name="action" value="add">
                     <input type="hidden" name="event_id" value="11">
                     <button class="btn" type="submit">🛒 Добавить</button>
                 </form>

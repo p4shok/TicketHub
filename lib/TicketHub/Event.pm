@@ -62,7 +62,7 @@ sub publish {
     $self->is_published(1);
 }
 
-sub unpublisg {
+sub unpublish {
     my ($self) = @_;
     $self->is_published(0);
 }

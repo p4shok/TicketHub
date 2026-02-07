@@ -11,13 +11,68 @@ has 'data_dir' => (
 );
 
 sub get_user {
-    my ($self, $user_id) = @_;  # ← $user_id
+    my ($self, $user_id) = @_;
     my %users;
-    tie %users, 'DB_File', $self->data_dir . '/users.db', O_RDWR|O_CREAT, 0644 or  # ← O_CREAT
+    tie %users, 'DB_File', $self->data_dir . '/users.db', O_RDWR|O_CREAT, 0644 or
         die "Cannot open users.db: $!";
-    my $raw = $users{$user_id} or return undef;  # ← $user_id
+    my $raw = $users{$user_id} or return undef;
     untie %users;
     return thaw($raw);
+}
+
+sub get_user_by_email {
+    my ($self, $email) = @_;
+    my %users;
+    tie %users, 'DB_File', $self->data_dir . '/users.db', O_RDWR|O_CREAT, 0644 or
+        die "Cannot open users.db: $!";
+    while (my ($id, $raw) = each %users) {
+        my $user = thaw($raw);
+        if ($user && $user->email eq $email) {
+            untie %users;
+            return $user;
+        }
+    }
+    untie %users;
+    return undef;
+}
+
+sub get_next_user_id {
+    my ($self) = @_;
+    my %users;
+    tie %users, 'DB_File', $self->data_dir . '/users.db', O_RDWR|O_CREAT, 0644 or
+        die "Cannot open users.db: $!";
+    my $max_id = 0;
+    for my $id (keys %users) {
+        $max_id = $id if $id > $max_id;
+    }
+    untie %users;
+    return $max_id + 1;
+}
+
+sub get_next_event_id {
+    my ($self) = @_;
+    my %events;
+    tie %events, 'DB_File', $self->data_dir . '/events.db', O_RDWR|O_CREAT, 0644 or
+        die "Cannot open events.db: $!";
+    my $max_id = 0;
+    for my $id (keys %events) {
+        $max_id = $id if $id > $max_id;
+    }
+    untie %events;
+    return $max_id + 1;
+}
+
+sub get_next_order_id {
+    my ($self) = @_;
+    my %orders;
+    tie %orders, 'DB_File', $self->data_dir . '/orders.db', O_RDWR|O_CREAT, 0644 or
+        die "Cannot open orders.db: $!";
+    my $max_id = 0;
+    for my $id (keys %orders) {
+        $max_id = $id if $id > $max_id;
+    }
+    untie %orders;
+    return $max_id + 1;
 }
 
 sub save_user {
@@ -27,6 +82,16 @@ sub save_user {
         die "Cannot open users.db: $!";
     $users{ $user->id } = freeze($user);
     untie %users;
+}
+
+sub get_event {
+    my ($self, $event_id) = @_;
+    my %events;
+    tie %events, 'DB_File', $self->data_dir . '/events.db', O_RDWR|O_CREAT, 0644 or
+        die "Cannot open events.db: $!";
+    my $raw = $events{$event_id} or return undef;
+    untie %events;
+    return thaw($raw);
 }
 
 sub get_events {
@@ -49,6 +114,16 @@ sub save_event {
         die "Cannot open events.db: $!";
     $events{ $event->id } = freeze($event);
     untie %events;
+}
+
+sub get_order {
+    my ($self, $order_id) = @_;
+    my %orders;
+    tie %orders, 'DB_File', $self->data_dir . '/orders.db', O_RDWR|O_CREAT, 0644 or
+        die "Cannot open orders.db: $!";
+    my $raw = $orders{$order_id} or return undef;
+    untie %orders;
+    return thaw($raw);
 }
 
 sub get_orders {

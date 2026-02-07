@@ -11,7 +11,9 @@
         <a href="index.html" class="logo">TicketHub Admin</a>
         <nav>
             <a href="index.html">Главная</a>
-            <a href="orders.html">Заказы</a>
+            <a href="cgi-bin/orders.cgi">Заказы</a>
+            <a href="cgi-bin/admin_events.cgi">Мероприятия</a>
+            <a href="cgi-bin/statistics.cgi">Статистика</a>
             <a href="#top">↑</a>
         </nav>
     </header>
@@ -24,73 +26,15 @@
             <div class="event-card">
                 <a name="events"></a>
                 <h2>🎭 Мероприятия</h2>
-                <div class="modern-table" style="margin-top: 1.5rem;">
-                    <table>
-                        <tr>
-                            <th>ID</th>
-                            <th>Название</th>
-                            <th>Категория</th>
-                            <th>Статус</th>
-                            <th></th>
-                        </tr>
-                        <tr>
-                            <td>10</td>
-                            <td>Лебединое озеро</td>
-                            <td>Балет</td>
-                            <td>Опубликовано</td>
-                            <td>
-                                <form action="cgi-bin/admin_events.cgi" style="display: inline;">
-                                    <input type="hidden" name="action" value="toggle">
-                                    <input type="hidden" name="event_id" value="10">
-                                    <button class="btn btn-secondary" type="submit">Переключить</button>
-                                </form>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-                <form action="cgi-bin/admin_events.cgi" method="POST" style="margin-top: 2rem;">
-                    <input type="hidden" name="action" value="create">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-                        <div class="form-group">
-                            <label>Название</label>
-                            <input type="text" name="title" placeholder="Новое событие">
-                        </div>
-                        <div class="form-group">
-                            <label>Цена</label>
-                            <input type="number" name="base_price" placeholder="0">
-                        </div>
-                    </div>
-                    <button class="btn" type="submit" style="width: 100%; margin-top: 1rem;">➕ Создать</button>
-                </form>
+                <p>Управление событиями и их публикацией</p>
+                <a href="cgi-bin/admin_events.cgi" class="btn" style="width: 100%; margin-top: 1rem;">Перейти к управлению мероприятиями</a>
             </div>
 
             <div class="event-card">
                 <a name="stats"></a>
                 <h2>📊 Статистика</h2>
-                <div class="modern-table">
-                    <table>
-                        <tr>
-                            <th>Мероприятие</th>
-                            <th>Категория</th>
-                            <th>Билетов продано</th>
-                            <th>Выручка</th>
-                        </tr>
-                        <tr>
-                            <td>Лебединое озеро</td>
-                            <td>Балет</td>
-                            <td>120</td>
-                            <td>300 000₽</td>
-                        </tr>
-                        <tr>
-                            <td>Джазовый вечер</td>
-                            <td>Концерт</td>
-                            <td>80</td>
-                            <td>120 000₽</td>
-                        </tr>
-                    </table>
-                </div>
-                <button class="btn" onclick="alert('Отчёт экспортирован!')" style="width: 100%; margin-top: 1rem;">📥 Экспорт CSV</button>
+                <p>Статистика продаж по событиям и категориям</p>
+                <a href="cgi-bin/statistics.cgi" class="btn" style="width: 100%; margin-top: 1rem;">Просмотреть статистику</a>
             </div>
         </div>
     </main>
