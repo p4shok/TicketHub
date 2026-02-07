@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы - TicketHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">TicketHub</a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="cgi-bin/events.cgi">События</a>
+            <a href="cgi-bin/orders.cgi">Заказы (CGI)</a>
+            <a href="#top">↑</a>
+        </nav>
+    </header>
+
+    <main style="padding: 4rem 5%; max-width: 1200px; margin: 0 auto;">
+        <a name="top"></a>
+        <h1>📜 История ваших заказов</h1>
+
+        <div class="modern-table">
+            <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(30,41,59,0.1) 0%, transparent); border-radius: 20px 20px 0 0;">
+                <p style="text-align: center; margin-bottom: 1rem;">
+                    <a href="cgi-bin/orders.cgi" class="btn">Перейти к управлению заказами (CGI)</a>
+                </p>
+                <form action="cgi-bin/orders.cgi" method="GET" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <div class="form-group" style="margin: 0;">
+                        <label>Статус</label>
+                        <select name="status">
+                            <option value="">Все заказы</option>
+                            <option value="new">Новый</option>
+                            <option value="paid">Оплачен</option>
+                            <option value="cancelled">Отменён</option>
+                            <option value="completed">Завершён</option>
+                        </select>
+                    </div>
+                    <button class="btn" type="submit">🔄 Обновить</button>
+                </form>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID заказа</th>
+                        <th>Дата создания</th>
+                        <th>Статус</th>
+                        <th>Сумма</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#100</td>
+                        <td>07.02.2026 00:35</td>
+                        <td><span style="color: #10b981; font-weight: 600;">Оплачен</span></td>
+                        <td><strong>7000₽</strong></td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="alert('Квитанция заказа #100')">📄 Квитанция</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#99</td>
+                        <td>05.02.2026 15:20</td>
+                        <td><span style="color: #ef4444;">Отменён</span></td>
+                        <td>4500₽</td>
+                        <td><button class="btn btn-secondary">Повторить</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

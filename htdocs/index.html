@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketHub - Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">TicketHub</a>
+        <nav>
+            <a href="#services">Услуги</a>
+            <a href="#events">События</a>
+            <a href="#login">Вход</a>
+            <a href="cgi-bin/events.cgi">Все события</a>
+            <a href="cgi-bin/register.cgi">Регистрация</a>
+            <a href="#top">↑ Наверх</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <a name="top"></a>
+        <h1>🎭 TicketHub</h1>
+        <p>Современная система заказа билетов на спектакли и концерты. Более 100 событий ежемесячно в лучших театрах!</p>
+        
+        <div style="margin: 3rem 0;">
+            <form action="cgi-bin/events.cgi" method="GET" style="max-width: 500px; margin: 0 auto;">
+                <div class="form-group">
+                    <input type="text" name="filter" placeholder="Поиск по названию, месту, дате..." required>
+                </div>
+                <button class="btn" type="submit">🔍 Найти событие</button>
+            </form>
+        </div>
+    </main>
+
+    <section class="card-grid">
+        <a name="services"></a>
+        <div class="event-card">
+            <div class="event-header">
+                <div>
+                    <h2 class="event-title">Лебединое озеро</h2>
+                    <div class="event-meta">01.03.2026 • 19:00 • Большой театр</div>
+                </div>
+                <div class="event-price">2500₽</div>
+            </div>
+            <p>Классический балет в постановке легендарной труппы. Не упустите!</p>
+            <form action="cgi-bin/cart.cgi" style="margin-top: 1.5rem;">
+                <button class="btn" type="submit">Добавить в корзину</button>
+            </form>
+        </div>
+
+        <div class="event-card">
+            <div class="event-header">
+                <div>
+                    <h2 class="event-title">Джазовый вечер</h2>
+                    <div class="event-meta">05.03.2026 • 20:00 • Джаз-клуб 27</div>
+                </div>
+                <div class="event-price">1500₽</div>
+            </div>
+            <p>Живая музыка от лучших исполнителей современной сцены.</p>
+            <button class="btn btn-secondary" onclick="alert('Добавлено!')">Быстро добавить</button>
+        </div>
+    </section>
+
+    <section class="modern-table" style="max-width: 1000px; margin: 4rem auto; padding: 2rem 5%;">
+        <a name="login"></a>
+        <h2 style="text-align: center; margin-bottom: 2rem;">Вход в систему</h2>
+        <form action="cgi-bin/login.cgi" method="POST" style="max-width: 400px; margin: 0 auto;">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="alice@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" name="password" placeholder="••••••" required>
+            </div>
+            <button class="btn" type="submit" style="width: 100%;">Войти в систему</button>
+        </form>
+        <p style="text-align: center; margin-top: 1rem;">
+            <a href="cgi-bin/register.cgi">Нет аккаунта? Зарегистрироваться</a>
+        </p>
+    </section>
+
+    <section class="card-grid" style="max-width: 1000px; margin: 4rem auto; padding: 2rem 5%;">
+        <a name="register"></a>
+        <div class="event-card">
+            <h2 style="text-align: center; margin-bottom: 2rem;">📝 Регистрация покупателя</h2>
+            <form action="cgi-bin/register.cgi" method="POST" style="max-width: 500px; margin: 0 auto;">
+                <input type="hidden" name="action" value="register">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" name="name" placeholder="Иван Иванов">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="user@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" placeholder="••••••" required minlength="4">
+                </div>
+                <button class="btn" type="submit" style="width: 100%;">Зарегистрироваться как покупатель</button>
+            </form>
+        </div>
+    </section>
+
+    <div style="text-align: center; padding: 3rem 5%; background: var(--glass); backdrop-filter: blur(20px); border-radius: 20px; margin: 4rem 5%; border: 1px solid var(--glass-dark);">
+        <p style="font-size: 1.1rem; color: rgba(255,255,255,0.9);">
+            <a href="#top" class="btn btn-secondary">↑ Наверх</a>
+            <a href="cgi-bin/events.cgi" class="btn">Все события</a>
+        </p>
+    </div>
+</body>
+</html>
