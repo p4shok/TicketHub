@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заказы - TicketHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a name="top"></a>
+
+<h1>📜 История заказов</h1>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="events.html">События</a>
+    <a href="cart.html">Корзина</a>
+    <a href="#bottom">Вниз</a>
+</nav>
+
+<img src="images/logo.svg" alt="TicketHub" width="180">
+
+<h2>Ваши заказы</h2>
+
+<table>
+    <tr>
+        <th>ID заказа</th>
+        <th>Дата</th>
+        <th>Статус</th>
+        <th>Сумма</th>
+        <th>Детали</th>
+    </tr>
+    <tr>
+        <td>100</td>
+        <td>07.02.2026 00:35</td>
+        <td>Оплачен</td>
+        <td>7000₽</td>
+        <td>
+            <form action="cgi-bin/order_view.cgi" method="GET" style="display:inline;">
+                <input type="hidden" name="order_id" value="100">
+                <input type="submit" value="Показать">
+            </form>
+            <button onclick="alert('Здесь будет квитанция')">JS: Квитанция</button>
+        </td>
+    </tr>
+</table>
+
+<h3>Фильтр по статусу</h3>
+<form action="cgi-bin/orders.cgi" method="GET">
+    <select name="status">
+        <option value="">Все</option>
+        <option value="new">Новый</option>
+        <option value="paid">Оплачен</option>
+        <option value="cancelled">Отменён</option>
+        <option value="completed">Завершён</option>
+    </select>
+    <input type="submit" value="Показать">
+</form>
+
+<p>
+    <a href="#top">↑ Вверх</a> |
+    <a href="index.html">🏠 Главная</a> |
+    <a name="bottom"></a>
+</p>
+
+</body>
+</html>
