@@ -34,20 +34,52 @@ if (!$order) {
 }
 
 if ($action eq 'remove') {
-    if ($item_id) {
+    my $removed = 0;
+    if ($item_id && $item_id > 0) {
+        my $before_count = scalar @{$order->items || []};
         $order->remove_item_by_id($item_id);
-    } elsif ($event_id) {
+        my $after_count = scalar @{$order->items || []};
+        $removed = ($before_count > $after_count);
+    } elsif ($event_id && $event_id > 0) {
         # Удаляем первый найденный item с таким event_id
         my @items = @{$order->items || []};
+        my $before_count = scalar @items;
         @items = grep { $_->event_id != $event_id } @items;
         $order->items(\@items);
         $order->_recalc_total;
+        $removed = ($before_count > scalar @items);
     }
-    $db->save_order($order);
-    # Редирект обратно на корзину (303 See Other)
-    my $redirect_url = $cgi->url(-base => 1) . '/cgi-bin/cart.cgi';
-    print $cgi->redirect(-uri => $redirect_url, -status => 303);
-    exit;
+    
+    if ($removed) {
+        $db->save_order($order);
+        # Показываем страницу с автоматическим редиректом
+        print $cgi->header(-type => 'text/html; charset=utf-8');
+        print <<HTML;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0;url=/cgi-bin/cart.cgi">
+    <title>Удалено из корзины - TicketHub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div style="padding: 4rem; text-align: center;">
+        <h1>✅ Товар удалён из корзины</h1>
+        <p>Товар успешно удалён из корзины.</p>
+        <p>Перенаправление на страницу корзины...</p>
+        <p><a href="/cgi-bin/cart.cgi" class="btn">Перейти в корзину</a></p>
+        <script>
+            setTimeout(function() {
+                window.location.href = '/cgi-bin/cart.cgi';
+            }, 500);
+        </script>
+    </div>
+</body>
+</html>
+HTML
+        exit;
+    }
 }
 
 if ($action eq 'add' && $event_id) {
